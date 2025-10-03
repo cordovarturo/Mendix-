@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Módulo 1: Rapid Developer - Base</title>
+    <style>
+        :root {
+            --main-bg: #f5f5f5;
+            --container-bg: #fff;
+            --primary: #222;
+            --secondary: #444;
+            --accent: #e0e0e0;
+            --border: #d1d5db;
+            --highlight: #ededed;
+            --card-bg: #fafafa;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: var(--main-bg);
+            color: var(--primary);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--container-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(34,34,34,0.08);
+            padding: 40px 36px 32px 36px;
+        }
+        h1 {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        h2 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 16px;
+            margin-top: 0;
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+        }
+        .section {
+            margin-bottom: 36px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        ul, ol {
+            margin-left: 28px;
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: var(--secondary);
+            font-family: inherit;
+        }
+        .subsection-title {
+            font-size: 1em;
+            color: var(--primary);
+            margin-top: 16px;
+            margin-bottom: 6px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .highlight {
+            background: var(--highlight);
+            border-radius: 6px;
+            padding: 10px 16px;
+            margin-bottom: 16px;
+            font-size: 1em;
+            color: var(--primary);
+            font-family: inherit;
+        }
+        .question {
+            font-weight: 600;
+            margin-top: 12px;
+            color: var(--primary);
+            font-size: 1em;
+            font-family: inherit;
+        }
+        .answer {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        a {
+            color: #111;
+            text-decoration: underline;
+            font-weight: 500;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        a:hover {
+            color: #444;
+            background: var(--accent);
+        }
+        .concept-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(34,34,34,0.04);
+            padding: 18px 20px;
+            margin-bottom: 18px;
+        }
+        /* Uniform text style */
+        * {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            font-size: 1em;
+            color: var(--primary);
+        }
+        .indice {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+            justify-content: center;
+        }
+        .indice button {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 1px 4px rgba(34,34,34,0.04);
+        }
+        .indice button.active,
+        .indice button:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .dev-info {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--secondary);
+            font-size: 1em;
+            letter-spacing: 0.5px;
+        }
+        .dev-info strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        @media (max-width: 900px) {
+            .container {
+                max-width: 98vw;
+                padding: 18px 6vw;
+            }
+            .indice {
+                gap: 6px;
+            }
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 1.2em; }
+            h2 { font-size: 1em; }
+            .container { padding: 10px 2vw; }
+            .indice button { padding: 8px 10px; font-size: 0.95em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Módulo 1: Rapid Developer</h1>
+        <div class="indice">
+            <button onclick="mostrar('bienvenida')" id="btn-bienvenida">Bienvenida</button>
+            <button onclick="mostrar('contenido')" id="btn-contenido">Contenido</button>
+            <button onclick="mostrar('certificacion')" id="btn-certificacion">Certificación</button>
+            <button onclick="mostrar('objetivos')" id="btn-objetivos">Objetivos de aprendizaje</button>
+            <button onclick="mostrar('alm')" id="btn-alm">Gestión ALM</button>
+            <button onclick="mostrar('learnnow')" id="btn-learnnow">Caso LearnNow</button>
+            <button onclick="mostrar('nuevaapp')" id="btn-nuevaapp">Crear nueva aplicación</button>
+            <button onclick="mostrar('scrum')" id="btn-scrum">Roles en Scrum</button>
+            <button onclick="mostrar('equipo')" id="btn-equipo">Construir equipo</button>
+            <button onclick="mostrar('historias')" id="btn-historias">Historias de usuario</button>
+            <button onclick="mostrar('wireframes')" id="btn-wireframes">Wireframes</button>
+            <button onclick="mostrar('epicas')" id="btn-epicas">Épicas en Mendix</button>
+            <button onclick="mostrar('sprints')" id="btn-sprints">Gestión de Sprints</button>
+            <button onclick="mostrar('factor')" id="btn-factor">Factor crítico</button>
+            <button onclick="mostrar('preguntas')" id="btn-preguntas">Preguntas de conocimiento</button>
+            <button onclick="mostrar('interfaz')" id="btn-interfaz">Interfaz Studio Pro</button>
+            <button onclick="mostrar('conceptos')" id="btn-conceptos">Conceptos clave</button>
+            <button onclick="mostrar('teamserver')" id="btn-teamserver">Team Server</button>
+            <button onclick="mostrar('errores')" id="btn-errores">Gestión de errores</button>
+            <button onclick="mostrar('revision')" id="btn-revision">Revisión de trabajo</button>
+        </div>
+        <div id="bienvenida" class="section active">
+            <h2>Bienvenido al curso</h2>
+            <ul>
+                <li>Curso: Rapid Developer</li>
+                <li>Duración: 10 módulos con explicaciones, tareas y evaluaciones</li>
+                <li>Dirigido a: Personas con o sin experiencia técnica</li>
+                <li>Énfasis en completar tareas prácticas</li>
+            </ul>
+        </div>
+        <div id="contenido" class="section">
+            <h2>Contenido</h2>
+            <ul>
+                <li>Configurar perfil en la comunidad</li>
+                <li>Colaborar con equipos</li>
+                <li>Usar interfaz de Mendix Studio Pro</li>
+                <li>Crear páginas</li>
+                <li>Estructurar y conectar datos</li>
+                <li>Implementar lógica personalizada con microflows</li>
+                <li>Automatizar procesos</li>
+                <li>Validar información</li>
+                <li>Proteger aplicaciones</li>
+            </ul>
+        </div>
+        <div id="certificacion" class="section">
+            <h2>Certificación</h2>
+            <ul>
+                <li>Examen de 50 preguntas de opción múltiple</li>
+                <li>Requisito: +75% puntuación general y mínimo 40% en cada categoría</li>
+            </ul>
+        </div>
+        <div id="objetivos" class="section">
+            <h2>Objetivos de aprendizaje</h2>
+            <ul>
+                <li>Describir la Gestión del Ciclo de Vida de Aplicaciones (ALM)</li>
+                <li>Crear una nueva aplicación</li>
+                <li>Describir la metodología Agile y sus beneficios</li>
+                <li>Definir los diferentes roles en un equipo Scrum</li>
+                <li>Identificar tu equipo de proyecto Mendix e invitar miembros</li>
+                <li>Explicar el papel e importancia de las historias de usuario</li>
+                <li>Crear un wireframe para tu aplicación</li>
+                <li>Crear y gestionar historias de usuario en Épicas</li>
+                <li>Iniciar un nuevo sprint</li>
+            </ul>
+        </div>
+        <div id="alm" class="section">
+            <h2>Gestión del Ciclo de Vida de Aplicaciones (ALM)</h2>
+            <div class="subsection-title">Fases del ALM:</div>
+            <ul>
+                <li><strong>Captura:</strong> Ideación con herramientas como Buzz para lluvia de ideas</li>
+                <li><strong>Desarrollo:</strong> Colaboración en Studio Pro con control de versiones</li>
+                <li><strong>Despliegue:</strong> Implementación con un solo clic</li>
+                <li><strong>Iteración/Retroalimentación:</strong> Ciclo continuo de mejora</li>
+            </ul>
+        </div>
+        <div id="learnnow" class="section">
+            <h2>Caso de uso: LearnNow</h2>
+            <ul>
+                <li><strong>Problema:</strong> Jimmy dirige LearnNow y gestiona cursos en Excel</li>
+                <li><strong>Solución:</strong> Crear una aplicación para registrar participantes, cursos y agenda</li>
+                <li><strong>Equipo:</strong> Jimmy + 2 compañeros</li>
+            </ul>
+        </div>
+        <div id="nuevaapp" class="section">
+            <h2>Crear una nueva aplicación</h2>
+            <ul>
+                <li>Descargar e instalar Studio Pro 11.0.0</li>
+                <li>Crear nueva aplicación → "Blank Web App"</li>
+                <li>Nombre: "LearnNow Training Management"</li>
+                <li>Acceder al Portal Mendix desde Studio Pro</li>
+            </ul>
+        </div>
+        <div id="scrum" class="section">
+            <h2>Roles en Scrum</h2>
+            <ul>
+                <li><strong>Product Owner:</strong> Define visión y requisitos</li>
+                <li><strong>Scrum Master:</strong> Optimiza procesos y elimina impedimentos</li>
+                <li><strong>Equipo de Desarrollo:</strong> Construye la aplicación (Ingenieros de Negocio en Mendix)</li>
+            </ul>
+        </div>
+        <div id="equipo" class="section">
+            <h2>Construir equipo en Mendix</h2>
+            <ul>
+                <li>Invitar miembros por correo electrónico corporativo/educativo</li>
+                <li>Asignar roles apropiados</li>
+                <li>Gestionar equipo en la página "Equipo" del Portal Mendix</li>
+            </ul>
+        </div>
+        <div id="historias" class="section">
+            <h2>Historias de usuario</h2>
+            <div class="subsection-title">Formato:</div>
+            <div class="highlight">Como [tipo de usuario], quiero [qué], para que [valor comercial]</div>
+            <ul>
+                <li><strong>Backlog del producto:</strong> Lista de tareas pendientes priorizadas</li>
+                <li><strong>Sprints:</strong> Períodos fijos (normalmente 2 semanas) para alcanzar objetivos</li>
+            </ul>
+            <div class="subsection-title">Ejemplos de historias para LearnNow:</div>
+            <ul>
+                <li>Como administrador, quiero poder agregar una nueva capacitación</li>
+                <li>Como profesor, necesito ver el email de participantes</li>
+            </ul>
+        </div>
+        <div id="wireframes" class="section">
+            <h2>Wireframes</h2>
+            <ul>
+                <li>Diseño visual básico de la aplicación</li>
+                <li>No necesita ser detallado, solo clarificar la interfaz</li>
+                <li>Puede hacerse en pizarra, software o incluso servilleta</li>
+            </ul>
+        </div>
+        <div id="epicas" class="section">
+            <h2>Épicas en Mendix</h2>
+            <div class="subsection-title">Secciones principales:</div>
+            <ul>
+                <li><strong>Tablero:</strong> Estado del Sprint activo</li>
+                <li><strong>Planificación:</strong> Organizar trabajo en 4 secciones: Sprint activo, Próximo Sprint, Refinamiento, Backlog</li>
+                <li><strong>Épicas:</strong> Agrupar historias por funcionalidad</li>
+                <li><strong>Archivo:</strong> Historias completadas</li>
+            </ul>
+            <div class="subsection-title">Crear épicas para LearnNow:</div>
+            <ul>
+                <li>Funciones empresariales esenciales</li>
+                <li>Automatizaciones</li>
+                <li>Validación y seguridad</li>
+            </ul>
+        </div>
+        <div id="sprints" class="section">
+            <h2>Gestión de Sprints</h2>
+            <ul>
+                <li>Iniciar sprint: Mover historias de "Próximo Sprint" a "Sprint Activo"</li>
+                <li>Puntos de historia: Estimación de esfuerzo (usar secuencia Fibonacci)</li>
+                <li>Editar sprint: Scrum Master puede modificar nombre, duración y objetivo</li>
+                <li>Finalizar sprint: Archivar historias completadas</li>
+            </ul>
+        </div>
+        <div id="factor" class="section">
+            <h2>Factor crítico de éxito</h2>
+            <ul>
+                <li>Trabajar en pequeños equipos multifuncionales</li>
+            </ul>
+        </div>
+        <div id="preguntas" class="section">
+            <h2>Preguntas de conocimiento</h2>
+            <div class="question">¿Puedes crear una nueva aplicación desde el Portal Mendix?</div>
+            <div class="answer">FALSO</div>
+            <div class="question">¿Quién elimina impedimentos del equipo Scrum?</div>
+            <div class="answer">El Scrum Master</div>
+            <div class="question">Factor crítico de éxito:</div>
+            <div class="answer">Trabajar en pequeños equipos multifuncionales</div>
+        </div>
+        <div id="interfaz" class="section">
+            <h2>Mendix Studio Pro - Interfaz de usuario</h2>
+            <div class="subsection-title">Barra de control (parte superior):</div>
+            <ul>
+                <li><strong>Archivo:</strong> abrir y cerrar documentos y proyectos</li>
+                <li><strong>Editar:</strong> opciones de edición, búsqueda y preferencias</li>
+                <li><strong>Ver:</strong> abrir ventanas de herramientas disponibles</li>
+                <li><strong>Aplicación:</strong> directorio del proyecto y paquetes de implementación</li>
+                <li><strong>Ejecutar:</strong> ejecutar y obtener vista previa de la aplicación</li>
+                <li><strong>Control de versiones:</strong> funciones para trabajar con Team Server</li>
+                <li><strong>Idioma:</strong> configuración del idioma y operaciones</li>
+                <li><strong>Ayuda:</strong> acceso a entornos de ayuda</li>
+            </ul>
+            <div class="subsection-title">Botones de acción:</div>
+            <ul>
+                <li><strong>Triángulo verde:</strong> ejecuta aplicación localmente</li>
+                <li><strong>Plaza roja:</strong> detiene aplicación local</li>
+                <li><strong>Publicar:</strong> implementa aplicación en la nube</li>
+                <li><strong>Ver aplicación:</strong> ejecuta la aplicación</li>
+                <li><strong>Burbuja de chat:</strong> abre panel en Portal de Mendix</li>
+                <li><strong>Carrito de compras:</strong> abre Marketplace</li>
+                <li><strong>Icono de IA:</strong> abre Maia Chat and Learn</li>
+                <li><strong>Imagen de perfil:</strong> acceso al Portal de Mendix</li>
+            </ul>
+            <div class="subsection-title">Áreas principales del Studio Pro:</div>
+            <ul>
+                <li><strong>Explorador de Aplicaciones:</strong> acceso a todos los recursos (páginas, microflujos, navegación)</li>
+                <li><strong>Editor:</strong> creación de recursos con pestañas, soporta arrastrar/soltar, clics y atajos de teclado</li>
+                <li><strong>Paneles Propiedades y Caja de herramientas:</strong> elementos arrastrables y edición de detalles</li>
+                <li><strong>Pestañas inferiores:</strong> "Cambios", "Errores" y "Recomendador de mejores prácticas"</li>
+            </ul>
+        </div>
+        <div id="conceptos" class="section">
+            <h2>Conceptos clave de Mendix</h2>
+            <div class="concept-card">
+                <div class="subsection-title">Widgets:</div>
+                <ul>
+                    <li>Cualquier elemento de la caja de herramientas colocado en una página</li>
+                    <li>Incluyen títulos, cuadrículas de diseño, botones</li>
+                </ul>
+            </div>
+            <div class="concept-card">
+                <div class="subsection-title">Cuadrícula de diseño:</div>
+                <ul>
+                    <li>Widget que estructura páginas espacialmente</li>
+                    <li>Consiste en filas y columnas configurables</li>
+                    <li>Opciones de tamaño: Autoajuste, Autorelleno y Manual</li>
+                </ul>
+            </div>
+            <div class="concept-card">
+                <div class="subsection-title">Páginas responsivas:</div>
+                <ul>
+                    <li>Se reconfiguran automáticamente para diferentes dispositivos</li>
+                    <li>Diseño único funciona para todos los usuarios</li>
+                </ul>
+            </div>
+            <div class="concept-card">
+                <div class="subsection-title">Contenedores:</div>
+                <ul>
+                    <li>Familia extensa de widgets que agrupan otros widgets</li>
+                    <li>Ventajas: pueden ser movidos, ocultos, estilizados, alineados</li>
+                </ul>
+            </div>
+            <div class="concept-card">
+                <div class="subsection-title">Botones:</div>
+                <ul>
+                    <li>Todos son técnicamente "Botón de Acción"</li>
+                    <li>Diferenciados por configuración "Al hacer clic"</li>
+                </ul>
+            </div>
+            <div class="concept-card">
+                <div class="subsection-title">Configuración de páginas:</div>
+                <ul>
+                    <li><strong>Nombre:</strong> describe información y tipo de página</li>
+                    <li><strong>Diseño de navegación:</strong> pantalla completa o ventana emergente</li>
+                    <li><strong>Plantilla:</strong> precarga con widgets y estilos del equipo UX</li>
+                </ul>
+            </div>
+        </div>
+        <div id="teamserver" class="section">
+            <h2>Mendix Team Server</h2>
+            <div class="subsection-title">Definición:</div>
+            <ul>
+                <li>Repositorio de versiones alojado en Mendix</li>
+                <li>Contiene todas las aplicaciones</li>
+                <li>Permite colaboración y control de versiones</li>
+            </ul>
+            <div class="subsection-title">Requisitos de acceso:</div>
+            <ul>
+                <li>Ser miembro del equipo del proyecto</li>
+                <li>Tener rol con permiso para editar el modelo (Scrum Master o Ingeniero de Negocios)</li>
+            </ul>
+            <div class="subsection-title">Flujo de trabajo:</div>
+            <ul>
+                <li><strong>Copia de trabajo:</strong> versión local en el ordenador</li>
+                <li><strong>Estado y cambios:</strong> relación entre cambios locales y Team Server</li>
+                <li><strong>Commit:</strong> enviar cambios al repositorio con mensajes descriptivos</li>
+                <li><strong>Actualizar:</strong> obtener cambios de otros miembros del equipo</li>
+            </ul>
+            <div class="subsection-title">Mejores prácticas:</div>
+            <ul>
+                <li>Commits pequeños y consistentes</li>
+                <li>Relacionar con una historia de usuario a la vez</li>
+                <li>Mensajes descriptivos de cambios</li>
+            </ul>
+        </div>
+        <div id="errores" class="section">
+            <h2>Gestión de errores</h2>
+            <ul>
+                <li>Leer mensajes de error</li>
+                <li>Doble clic para ubicación exacta del error</li>
+                <li>Panel "Errores" muestra configuraciones incorrectas en tiempo real</li>
+            </ul>
+        </div>
+        <div id="revision" class="section">
+            <h2>Revisión de trabajo</h2>
+            <ul>
+                <li><strong>Paquetes de Aplicaciones (.mpk):</strong> instantáneas de aplicaciones</li>
+                <li>Importar en Studio Pro para crear aplicación idéntica</li>
+            </ul>
+        </div>
+        <div class="dev-info">
+            <strong>Desarrollador:</strong> Arturo Israel Martínez Córdova<br>
+            <strong>Email:</strong> <a href="mailto:cordovarturo51@gmail.com">cordovarturo51@gmail.com</a>
+        </div>
+    </div>
+    <script>
+        function mostrar(id) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.indice button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('btn-' + id).classList.add('active');
+        }
+        // Marca el primer botón como activo al cargar
+        document.getElementById('btn-bienvenida').classList.add('active');
+    </script>
+</body>
+</html>
